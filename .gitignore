@@ -1,0 +1,16 @@
+# Terraform files
+.terraform/
+*.tfstate
+*.tfstate.backup
+*.tfvars
+*.tfvars.json
+.terraform.lock.hcl
+
+# App files
+app.zip
+__pycache__/
+*.zip
+
+# OS files
+.DS_Store
+Thumbs.db
