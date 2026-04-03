@@ -4,7 +4,7 @@ variable "bucket_name" {
 }
 
 resource "aws_s3_bucket" "reports" {
-  bucket = var.bucket_name
+  bucket        = var.bucket_name
   force_destroy = true # Дозволяє видалити бакет з файлами під час terraform destroy
 }
 

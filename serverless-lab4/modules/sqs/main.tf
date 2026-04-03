@@ -4,8 +4,8 @@ variable "queue_name" {
 }
 
 resource "aws_sqs_queue" "reports_queue" {
-  name                      = var.queue_name
-  message_retention_seconds = 86400 # Повідомлення живе 1 добу
+  name                       = var.queue_name
+  message_retention_seconds  = 86400 # Повідомлення живе 1 добу
   visibility_timeout_seconds = 60    # Час, який ми даємо Лямбді на роботу
 }
 

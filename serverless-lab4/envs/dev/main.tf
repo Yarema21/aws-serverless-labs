@@ -37,7 +37,7 @@ module "api" {
   api_name             = "${local.prefix}-http-api"
   lambda_invoke_arn    = module.backend.invoke_arn
   lambda_function_name = module.backend.function_name
-  lambda_role_name     = module.backend.role_name 
+  lambda_role_name     = module.backend.role_name
 }
 
 # Вивід посилання на API 

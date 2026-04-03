@@ -1,9 +1,9 @@
 variable "function_name" { type = string }
-variable "source_file"   { type = string }
-variable "sqs_arn"       { type = string }
-variable "sqs_url"       { type = string }
-variable "s3_arn"        { type = string }
-variable "s3_name"       { type = string }
+variable "source_file" { type = string }
+variable "sqs_arn" { type = string }
+variable "sqs_url" { type = string }
+variable "s3_arn" { type = string }
+variable "s3_name" { type = string }
 
 # 1. Packaging code into ZIP
 data "archive_file" "lambda_zip" {
@@ -19,8 +19,8 @@ resource "aws_iam_role" "lambda_exec" {
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
     Statement = [{
-      Action = "sts:AssumeRole"
-      Effect = "Allow"
+      Action    = "sts:AssumeRole"
+      Effect    = "Allow"
       Principal = { Service = "lambda.amazonaws.com" }
     }]
   })
@@ -69,6 +69,21 @@ resource "aws_lambda_function" "api_handler" {
       BUCKET_NAME = var.s3_name
     }
   }
+}
+resource "aws_iam_role_policy" "ai_access" {
+  name = "${var.function_name}-ai-access"
+  role = aws_iam_role.lambda_exec.id
+
+  policy = jsonencode({
+    Version = "2012-10-17"
+    Statement = [
+      {
+        Effect   = "Allow"
+        Action   = ["textract:DetectDocumentText"]
+        Resource = "*"
+      }
+    ]
+  })
 }
 
 # Outputs
